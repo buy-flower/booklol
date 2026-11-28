@@ -1,0 +1,13 @@
+{% macro jacket(book, eager=false) %}
+{% set image_url = book.cover_url|default(none)|cover_image %}
+<div class="jacket jacket-{{ book.work_id % 6 }}" aria-hidden="true">
+  <div class="jacket-fallback">
+    <span class="jacket-title">{{ book.title }}</span>
+    {% if book.authors %}<span class="jacket-author">{{ book.authors }}</span>{% endif %}
+  </div>
+  {% if image_url %}
+  <img class="jacket-image" data-cover src="{{ image_url }}" alt="" decoding="async"
+       referrerpolicy="no-referrer"{% if not eager %} loading="lazy"{% endif %}>
+  {% endif %}
+</div>
+{% endmacro %}

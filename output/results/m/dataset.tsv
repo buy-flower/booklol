@@ -1,0 +1,42 @@
+规模	作品	会员	版本	副本	预计借阅
+M	10000	10000	20000	60000	120000
+tally_行数
+10000
+副本状态	数量
+available	51377
+for_sale	8571
+lost	52
+Table	Op	Msg_type	Msg_text
+booklol_bench_m.works	analyze	status	OK
+booklol_bench_m.editions	analyze	status	OK
+booklol_bench_m.copies	analyze	status	OK
+booklol_bench_m.members	analyze	status	OK
+booklol_bench_m.authors	analyze	status	OK
+booklol_bench_m.categories	analyze	status	OK
+booklol_bench_m.work_authors	analyze	status	OK
+booklol_bench_m.work_categories	analyze	status	OK
+booklol_bench_m.loans	analyze	status	OK
+booklol_bench_m.reservations	analyze	status	OK
+booklol_bench_m.orders	analyze	status	OK
+booklol_bench_m.order_items	analyze	status	OK
+booklol_bench_m.reviews	analyze	status	OK
+检查项	问题行数
+业务规则③ 状态与借阅不一致	0
+业务规则① 副本有多条未结借阅	0
+业务规则② 订单总额与明细不符	0
+表	行数
+works	10000
+editions	20000
+copies	60000
+members	10000
+authors	3334
+categories	40
+work_authors	12000
+work_categories	13333
+loans 总	125137
+loans 未结	5137
+loans 逾期	2568
+reservations	2103
+orders	5000
+order_items	5714
+reviews	270

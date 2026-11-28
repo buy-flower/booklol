@@ -1,0 +1,1544 @@
+{
+  "started_at_utc": "2026-11-12T12:08:10.240431+00:00",
+  "database": "booklol_bench_s",
+  "client": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "logical_cpus": 16,
+    "pymysql": "1.1.2"
+  },
+  "server": {
+    "innodb_buffer_pool_size": "268435456",
+    "innodb_flush_log_at_trx_commit": "1",
+    "innodb_page_size": "16384",
+    "log_bin": "OFF",
+    "sync_binlog": "1",
+    "transaction_isolation": "REPEATABLE-READ",
+    "version": "8.0.46",
+    "version_comment": "MySQL Community Server - GPL"
+  },
+  "dataset_rows": {
+    "works": 1000,
+    "editions": 2000,
+    "copies": 6000,
+    "members": 1000,
+    "orders": 500,
+    "loans": 12515
+  },
+  "parameters": {
+    "seed": 5003,
+    "duration_seconds": 3.0,
+    "warmup_seconds": 1.0,
+    "repeats": 3,
+    "workers": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "workloads": [
+      "read",
+      "mixed"
+    ],
+    "write_pool_size": 32,
+    "order_member_pool_size": 500
+  },
+  "operation_weights": {
+    "read": {
+      "availability": 0.67,
+      "order_history": 0.33
+    },
+    "mixed": {
+      "availability": 0.6,
+      "order_history": 0.3,
+      "checkout_return": 0.1
+    }
+  },
+  "integrity_before": {
+    "loan_rows": 12515,
+    "write_pool_inconsistencies": 0
+  },
+  "integrity_after": {
+    "loan_rows": 12515,
+    "write_pool_inconsistencies": 0
+  },
+  "runs": [
+    {
+      "workload": "read",
+      "workers": 1,
+      "repeat": 1,
+      "elapsed_seconds": 3.00002,
+      "attempted": 2823,
+      "successful": 2823,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 940.99,
+      "p50_ms": 1.0018,
+      "p95_ms": 1.6662,
+      "p99_ms": 2.5663,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 1859,
+          "successful": 1859,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 619.66,
+          "p50_ms": 0.9709,
+          "p95_ms": 1.5799,
+          "p99_ms": 2.2259
+        },
+        "order_history": {
+          "attempted": 964,
+          "successful": 964,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 321.33,
+          "p50_ms": 1.0673,
+          "p95_ms": 1.7642,
+          "p99_ms": 2.8119
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 4,
+      "repeat": 1,
+      "elapsed_seconds": 3.000822,
+      "attempted": 9130,
+      "successful": 9130,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3042.5,
+      "p50_ms": 1.2271,
+      "p95_ms": 2.1004,
+      "p99_ms": 2.6544,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6123,
+          "successful": 6123,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2040.44,
+          "p50_ms": 1.26,
+          "p95_ms": 2.1461,
+          "p99_ms": 2.7201
+        },
+        "order_history": {
+          "attempted": 3007,
+          "successful": 3007,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1002.06,
+          "p50_ms": 1.1764,
+          "p95_ms": 1.9887,
+          "p99_ms": 2.542
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 32,
+      "repeat": 1,
+      "elapsed_seconds": 3.011797,
+      "attempted": 7832,
+      "successful": 7832,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2600.44,
+      "p50_ms": 9.8694,
+      "p95_ms": 31.632,
+      "p99_ms": 48.4127,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4684,
+          "successful": 4684,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1555.22,
+          "p50_ms": 9.8855,
+          "p95_ms": 16.6556,
+          "p99_ms": 20.4332
+        },
+        "order_history": {
+          "attempted": 2334,
+          "successful": 2334,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 774.95,
+          "p50_ms": 8.4147,
+          "p95_ms": 14.0342,
+          "p99_ms": 18.1882
+        },
+        "checkout_return": {
+          "attempted": 814,
+          "successful": 814,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 270.27,
+          "p50_ms": 31.3052,
+          "p95_ms": 54.3456,
+          "p99_ms": 69.2173
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 1,
+      "repeat": 1,
+      "elapsed_seconds": 3.001369,
+      "attempted": 4580,
+      "successful": 4580,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 1525.97,
+      "p50_ms": 0.4449,
+      "p95_ms": 2.2143,
+      "p99_ms": 3.4488,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 2772,
+          "successful": 2772,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 923.58,
+          "p50_ms": 0.4016,
+          "p95_ms": 0.7636,
+          "p99_ms": 1.059
+        },
+        "order_history": {
+          "attempted": 1364,
+          "successful": 1364,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 454.46,
+          "p50_ms": 0.4633,
+          "p95_ms": 0.87,
+          "p99_ms": 1.2432
+        },
+        "checkout_return": {
+          "attempted": 444,
+          "successful": 444,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 147.93,
+          "p50_ms": 2.247,
+          "p95_ms": 3.9759,
+          "p99_ms": 5.1416
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 16,
+      "repeat": 1,
+      "elapsed_seconds": 3.005945,
+      "attempted": 8108,
+      "successful": 8107,
+      "errors": 1,
+      "error_pct": 0.0123,
+      "successful_ops_per_sec": 2696.99,
+      "p50_ms": 4.8148,
+      "p95_ms": 14.9485,
+      "p99_ms": 20.4936,
+      "warmup_errors": 0,
+      "error_codes": {
+        "checkout_return:1213": 1
+      },
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4794,
+          "successful": 4794,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1594.84,
+          "p50_ms": 4.798,
+          "p95_ms": 7.8894,
+          "p99_ms": 9.9419
+        },
+        "order_history": {
+          "attempted": 2470,
+          "successful": 2470,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 821.71,
+          "p50_ms": 4.214,
+          "p95_ms": 7.0173,
+          "p99_ms": 8.4541
+        },
+        "checkout_return": {
+          "attempted": 844,
+          "successful": 843,
+          "errors": 1,
+          "error_pct": 0.1185,
+          "successful_ops_per_sec": 280.44,
+          "p50_ms": 14.8055,
+          "p95_ms": 22.7047,
+          "p99_ms": 28.9663
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 16,
+      "repeat": 1,
+      "elapsed_seconds": 3.003468,
+      "attempted": 9528,
+      "successful": 9528,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3172.33,
+      "p50_ms": 4.831,
+      "p95_ms": 7.9636,
+      "p99_ms": 9.9881,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6382,
+          "successful": 6382,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2124.88,
+          "p50_ms": 5.0467,
+          "p95_ms": 8.1379,
+          "p99_ms": 10.1606
+        },
+        "order_history": {
+          "attempted": 3146,
+          "successful": 3146,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1047.46,
+          "p50_ms": 4.3899,
+          "p95_ms": 7.4278,
+          "p99_ms": 9.2026
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 8,
+      "repeat": 1,
+      "elapsed_seconds": 3.004669,
+      "attempted": 8522,
+      "successful": 8522,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2836.25,
+      "p50_ms": 2.2749,
+      "p95_ms": 7.4022,
+      "p99_ms": 9.519,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 5078,
+          "successful": 5078,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1690.04,
+          "p50_ms": 2.2736,
+          "p95_ms": 3.5609,
+          "p99_ms": 4.3509
+        },
+        "order_history": {
+          "attempted": 2572,
+          "successful": 2572,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 856.0,
+          "p50_ms": 2.0304,
+          "p95_ms": 3.1458,
+          "p99_ms": 3.883
+        },
+        "checkout_return": {
+          "attempted": 872,
+          "successful": 872,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 290.21,
+          "p50_ms": 7.3457,
+          "p95_ms": 10.5178,
+          "p99_ms": 13.0958
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 32,
+      "repeat": 1,
+      "elapsed_seconds": 3.005706,
+      "attempted": 9134,
+      "successful": 9134,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3038.89,
+      "p50_ms": 9.9421,
+      "p95_ms": 17.0387,
+      "p99_ms": 24.6559,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6086,
+          "successful": 6086,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2024.82,
+          "p50_ms": 10.4065,
+          "p95_ms": 17.549,
+          "p99_ms": 25.8153
+        },
+        "order_history": {
+          "attempted": 3048,
+          "successful": 3048,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1014.07,
+          "p50_ms": 9.0806,
+          "p95_ms": 15.6378,
+          "p99_ms": 22.4656
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 4,
+      "repeat": 1,
+      "elapsed_seconds": 3.000566,
+      "attempted": 8920,
+      "successful": 8920,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2972.77,
+      "p50_ms": 1.0052,
+      "p95_ms": 3.806,
+      "p99_ms": 5.3016,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 5338,
+          "successful": 5338,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1779.0,
+          "p50_ms": 0.9839,
+          "p95_ms": 1.644,
+          "p99_ms": 2.0387
+        },
+        "order_history": {
+          "attempted": 2674,
+          "successful": 2674,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 891.17,
+          "p50_ms": 0.9338,
+          "p95_ms": 1.5278,
+          "p99_ms": 1.884
+        },
+        "checkout_return": {
+          "attempted": 908,
+          "successful": 908,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 302.61,
+          "p50_ms": 3.7897,
+          "p95_ms": 5.8479,
+          "p99_ms": 8.1822
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 8,
+      "repeat": 1,
+      "elapsed_seconds": 3.002442,
+      "attempted": 8507,
+      "successful": 8507,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2833.36,
+      "p50_ms": 2.6296,
+      "p95_ms": 4.6771,
+      "p99_ms": 6.2256,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 5683,
+          "successful": 5683,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1892.79,
+          "p50_ms": 2.7438,
+          "p95_ms": 4.8178,
+          "p99_ms": 6.393
+        },
+        "order_history": {
+          "attempted": 2824,
+          "successful": 2824,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 940.57,
+          "p50_ms": 2.4171,
+          "p95_ms": 4.3318,
+          "p99_ms": 6.0934
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 32,
+      "repeat": 2,
+      "elapsed_seconds": 3.007853,
+      "attempted": 8975,
+      "successful": 8975,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2983.86,
+      "p50_ms": 10.3063,
+      "p95_ms": 17.0647,
+      "p99_ms": 20.8013,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6021,
+          "successful": 6021,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2001.76,
+          "p50_ms": 10.7668,
+          "p95_ms": 17.6242,
+          "p99_ms": 21.3252
+        },
+        "order_history": {
+          "attempted": 2954,
+          "successful": 2954,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 982.1,
+          "p50_ms": 9.3797,
+          "p95_ms": 15.5679,
+          "p99_ms": 19.0384
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 1,
+      "repeat": 2,
+      "elapsed_seconds": 3.00012,
+      "attempted": 7171,
+      "successful": 7171,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2390.24,
+      "p50_ms": 0.3639,
+      "p95_ms": 0.736,
+      "p99_ms": 1.1677,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4845,
+          "successful": 4845,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1614.94,
+          "p50_ms": 0.3468,
+          "p95_ms": 0.7111,
+          "p99_ms": 1.1054
+        },
+        "order_history": {
+          "attempted": 2326,
+          "successful": 2326,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 775.3,
+          "p50_ms": 0.3961,
+          "p95_ms": 0.778,
+          "p99_ms": 1.3609
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 32,
+      "repeat": 2,
+      "elapsed_seconds": 3.013456,
+      "attempted": 6182,
+      "successful": 6182,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2051.47,
+      "p50_ms": 11.9259,
+      "p95_ms": 39.9672,
+      "p99_ms": 68.0563,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 3688,
+          "successful": 3688,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1223.84,
+          "p50_ms": 11.6932,
+          "p95_ms": 23.7047,
+          "p99_ms": 32.9587
+        },
+        "order_history": {
+          "attempted": 1857,
+          "successful": 1857,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 616.24,
+          "p50_ms": 10.2773,
+          "p95_ms": 21.2683,
+          "p99_ms": 28.3255
+        },
+        "checkout_return": {
+          "attempted": 637,
+          "successful": 637,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 211.39,
+          "p50_ms": 38.8627,
+          "p95_ms": 78.1178,
+          "p99_ms": 103.3034
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 8,
+      "repeat": 2,
+      "elapsed_seconds": 3.002334,
+      "attempted": 7682,
+      "successful": 7682,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2558.68,
+      "p50_ms": 2.4608,
+      "p95_ms": 8.1728,
+      "p99_ms": 11.0874,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4608,
+          "successful": 4608,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1534.81,
+          "p50_ms": 2.4509,
+          "p95_ms": 3.9317,
+          "p99_ms": 4.9296
+        },
+        "order_history": {
+          "attempted": 2304,
+          "successful": 2304,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 767.4,
+          "p50_ms": 2.1947,
+          "p95_ms": 3.5809,
+          "p99_ms": 4.2725
+        },
+        "checkout_return": {
+          "attempted": 770,
+          "successful": 770,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 256.47,
+          "p50_ms": 8.17,
+          "p95_ms": 12.5064,
+          "p99_ms": 49.9072
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 8,
+      "repeat": 2,
+      "elapsed_seconds": 3.001464,
+      "attempted": 9673,
+      "successful": 9673,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3222.76,
+      "p50_ms": 2.364,
+      "p95_ms": 3.8212,
+      "p99_ms": 4.7806,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6486,
+          "successful": 6486,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2160.95,
+          "p50_ms": 2.458,
+          "p95_ms": 3.926,
+          "p99_ms": 4.8953
+        },
+        "order_history": {
+          "attempted": 3187,
+          "successful": 3187,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1061.82,
+          "p50_ms": 2.1738,
+          "p95_ms": 3.4805,
+          "p99_ms": 4.4384
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 1,
+      "repeat": 2,
+      "elapsed_seconds": 3.0002,
+      "attempted": 3954,
+      "successful": 3954,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 1317.91,
+      "p50_ms": 0.4768,
+      "p95_ms": 2.789,
+      "p99_ms": 4.6675,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 2391,
+          "successful": 2391,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 796.95,
+          "p50_ms": 0.434,
+          "p95_ms": 0.8369,
+          "p99_ms": 1.2136
+        },
+        "order_history": {
+          "attempted": 1171,
+          "successful": 1171,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 390.31,
+          "p50_ms": 0.4922,
+          "p95_ms": 0.9627,
+          "p99_ms": 1.4142
+        },
+        "checkout_return": {
+          "attempted": 392,
+          "successful": 392,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 130.66,
+          "p50_ms": 2.789,
+          "p95_ms": 5.2717,
+          "p99_ms": 7.636
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 4,
+      "repeat": 2,
+      "elapsed_seconds": 3.00042,
+      "attempted": 8751,
+      "successful": 8751,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2916.59,
+      "p50_ms": 1.2271,
+      "p95_ms": 2.479,
+      "p99_ms": 3.4087,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 5880,
+          "successful": 5880,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1959.73,
+          "p50_ms": 1.2494,
+          "p95_ms": 2.5152,
+          "p99_ms": 3.5473
+        },
+        "order_history": {
+          "attempted": 2871,
+          "successful": 2871,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 956.87,
+          "p50_ms": 1.1739,
+          "p95_ms": 2.3752,
+          "p99_ms": 3.2656
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 16,
+      "repeat": 2,
+      "elapsed_seconds": 3.002668,
+      "attempted": 9150,
+      "successful": 9150,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3047.29,
+      "p50_ms": 4.9964,
+      "p95_ms": 8.3833,
+      "p99_ms": 10.4847,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6066,
+          "successful": 6066,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2020.2,
+          "p50_ms": 5.1975,
+          "p95_ms": 8.5829,
+          "p99_ms": 10.6575
+        },
+        "order_history": {
+          "attempted": 3084,
+          "successful": 3084,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1027.09,
+          "p50_ms": 4.5989,
+          "p95_ms": 7.8176,
+          "p99_ms": 9.8435
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 4,
+      "repeat": 2,
+      "elapsed_seconds": 3.001182,
+      "attempted": 8203,
+      "successful": 8203,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2733.26,
+      "p50_ms": 1.0982,
+      "p95_ms": 4.1875,
+      "p99_ms": 5.8472,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4937,
+          "successful": 4937,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1645.02,
+          "p50_ms": 1.0803,
+          "p95_ms": 1.8381,
+          "p99_ms": 2.3387
+        },
+        "order_history": {
+          "attempted": 2492,
+          "successful": 2492,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 830.34,
+          "p50_ms": 1.0148,
+          "p95_ms": 1.6604,
+          "p99_ms": 2.1934
+        },
+        "checkout_return": {
+          "attempted": 774,
+          "successful": 774,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 257.9,
+          "p50_ms": 4.2434,
+          "p95_ms": 6.5532,
+          "p99_ms": 8.9905
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 16,
+      "repeat": 2,
+      "elapsed_seconds": 3.007754,
+      "attempted": 8099,
+      "successful": 8099,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2692.71,
+      "p50_ms": 4.8419,
+      "p95_ms": 15.3091,
+      "p99_ms": 21.0493,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4873,
+          "successful": 4873,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1620.15,
+          "p50_ms": 4.8419,
+          "p95_ms": 7.855,
+          "p99_ms": 9.4811
+        },
+        "order_history": {
+          "attempted": 2410,
+          "successful": 2410,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 801.26,
+          "p50_ms": 4.2357,
+          "p95_ms": 7.121,
+          "p99_ms": 8.9756
+        },
+        "checkout_return": {
+          "attempted": 816,
+          "successful": 816,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 271.3,
+          "p50_ms": 15.2761,
+          "p95_ms": 24.0591,
+          "p99_ms": 30.4878
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 1,
+      "repeat": 3,
+      "elapsed_seconds": 3.000188,
+      "attempted": 4453,
+      "successful": 4453,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 1484.24,
+      "p50_ms": 0.4683,
+      "p95_ms": 2.4073,
+      "p99_ms": 3.7463,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 2624,
+          "successful": 2624,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 874.61,
+          "p50_ms": 0.4268,
+          "p95_ms": 0.7384,
+          "p99_ms": 1.0089
+        },
+        "order_history": {
+          "attempted": 1404,
+          "successful": 1404,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 467.97,
+          "p50_ms": 0.4791,
+          "p95_ms": 0.8417,
+          "p99_ms": 1.1034
+        },
+        "checkout_return": {
+          "attempted": 425,
+          "successful": 425,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 141.66,
+          "p50_ms": 2.4438,
+          "p95_ms": 4.1281,
+          "p99_ms": 4.7839
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 1,
+      "repeat": 3,
+      "elapsed_seconds": 3.000175,
+      "attempted": 7049,
+      "successful": 7049,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2349.53,
+      "p50_ms": 0.382,
+      "p95_ms": 0.7493,
+      "p99_ms": 1.1988,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4759,
+          "successful": 4759,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1586.24,
+          "p50_ms": 0.36,
+          "p95_ms": 0.7284,
+          "p99_ms": 1.0964
+        },
+        "order_history": {
+          "attempted": 2290,
+          "successful": 2290,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 763.29,
+          "p50_ms": 0.4157,
+          "p95_ms": 0.7929,
+          "p99_ms": 1.3298
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 8,
+      "repeat": 3,
+      "elapsed_seconds": 3.003353,
+      "attempted": 8602,
+      "successful": 8601,
+      "errors": 1,
+      "error_pct": 0.0116,
+      "successful_ops_per_sec": 2863.8,
+      "p50_ms": 2.265,
+      "p95_ms": 7.3154,
+      "p99_ms": 9.3176,
+      "warmup_errors": 0,
+      "error_codes": {
+        "checkout_return:1213": 1
+      },
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 5093,
+          "successful": 5093,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1695.77,
+          "p50_ms": 2.2657,
+          "p95_ms": 3.5666,
+          "p99_ms": 4.2225
+        },
+        "order_history": {
+          "attempted": 2671,
+          "successful": 2671,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 889.34,
+          "p50_ms": 2.0263,
+          "p95_ms": 3.2048,
+          "p99_ms": 3.98
+        },
+        "checkout_return": {
+          "attempted": 838,
+          "successful": 837,
+          "errors": 1,
+          "error_pct": 0.1193,
+          "successful_ops_per_sec": 278.69,
+          "p50_ms": 7.3509,
+          "p95_ms": 10.0827,
+          "p99_ms": 11.4909
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 8,
+      "repeat": 3,
+      "elapsed_seconds": 3.00205,
+      "attempted": 9164,
+      "successful": 9164,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3052.58,
+      "p50_ms": 2.4958,
+      "p95_ms": 4.0596,
+      "p99_ms": 5.047,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6183,
+          "successful": 6183,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2059.59,
+          "p50_ms": 2.5928,
+          "p95_ms": 4.1465,
+          "p99_ms": 5.1124
+        },
+        "order_history": {
+          "attempted": 2981,
+          "successful": 2981,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 992.99,
+          "p50_ms": 2.3173,
+          "p95_ms": 3.7602,
+          "p99_ms": 4.8689
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 4,
+      "repeat": 3,
+      "elapsed_seconds": 3.002578,
+      "attempted": 8260,
+      "successful": 8260,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2750.97,
+      "p50_ms": 1.114,
+      "p95_ms": 4.2457,
+      "p99_ms": 5.7892,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4965,
+          "successful": 4965,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1653.58,
+          "p50_ms": 1.0861,
+          "p95_ms": 1.8832,
+          "p99_ms": 2.3881
+        },
+        "order_history": {
+          "attempted": 2501,
+          "successful": 2501,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 832.95,
+          "p50_ms": 1.0405,
+          "p95_ms": 1.727,
+          "p99_ms": 2.1592
+        },
+        "checkout_return": {
+          "attempted": 794,
+          "successful": 794,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 264.44,
+          "p50_ms": 4.2959,
+          "p95_ms": 6.4121,
+          "p99_ms": 7.7131
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 16,
+      "repeat": 3,
+      "elapsed_seconds": 3.003339,
+      "attempted": 8343,
+      "successful": 8343,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2777.91,
+      "p50_ms": 5.5348,
+      "p95_ms": 9.0854,
+      "p99_ms": 10.8374,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 5614,
+          "successful": 5614,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1869.25,
+          "p50_ms": 5.7841,
+          "p95_ms": 9.338,
+          "p99_ms": 11.0542
+        },
+        "order_history": {
+          "attempted": 2729,
+          "successful": 2729,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 908.66,
+          "p50_ms": 5.0005,
+          "p95_ms": 8.2344,
+          "p99_ms": 9.8312
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 32,
+      "repeat": 3,
+      "elapsed_seconds": 3.008841,
+      "attempted": 7741,
+      "successful": 7740,
+      "errors": 1,
+      "error_pct": 0.0129,
+      "successful_ops_per_sec": 2572.42,
+      "p50_ms": 10.009,
+      "p95_ms": 32.6019,
+      "p99_ms": 49.8956,
+      "warmup_errors": 0,
+      "error_codes": {
+        "checkout_return:1213": 1
+      },
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4634,
+          "successful": 4634,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1540.13,
+          "p50_ms": 10.0269,
+          "p95_ms": 16.6066,
+          "p99_ms": 19.7929
+        },
+        "order_history": {
+          "attempted": 2336,
+          "successful": 2336,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 776.38,
+          "p50_ms": 8.582,
+          "p95_ms": 14.7211,
+          "p99_ms": 18.2304
+        },
+        "checkout_return": {
+          "attempted": 771,
+          "successful": 770,
+          "errors": 1,
+          "error_pct": 0.1297,
+          "successful_ops_per_sec": 255.91,
+          "p50_ms": 32.6881,
+          "p95_ms": 57.7533,
+          "p99_ms": 87.0072
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 32,
+      "repeat": 3,
+      "elapsed_seconds": 3.006946,
+      "attempted": 9375,
+      "successful": 9375,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3117.78,
+      "p50_ms": 9.9071,
+      "p95_ms": 16.3144,
+      "p99_ms": 19.9368,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6303,
+          "successful": 6303,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2096.15,
+          "p50_ms": 10.3403,
+          "p95_ms": 16.7746,
+          "p99_ms": 20.4968
+        },
+        "order_history": {
+          "attempted": 3072,
+          "successful": 3072,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1021.63,
+          "p50_ms": 9.1013,
+          "p95_ms": 14.7705,
+          "p99_ms": 17.655
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "read",
+      "workers": 4,
+      "repeat": 3,
+      "elapsed_seconds": 3.000583,
+      "attempted": 10145,
+      "successful": 10145,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 3381.01,
+      "p50_ms": 1.1246,
+      "p95_ms": 1.7792,
+      "p99_ms": 2.2315,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 6811,
+          "successful": 6811,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 2269.89,
+          "p50_ms": 1.1521,
+          "p95_ms": 1.8218,
+          "p99_ms": 2.2986
+        },
+        "order_history": {
+          "attempted": 3334,
+          "successful": 3334,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1111.12,
+          "p50_ms": 1.0641,
+          "p95_ms": 1.6838,
+          "p99_ms": 2.1092
+        },
+        "checkout_return": {
+          "attempted": 0,
+          "successful": 0,
+          "errors": 0,
+          "error_pct": null,
+          "successful_ops_per_sec": 0.0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null
+        }
+      }
+    },
+    {
+      "workload": "mixed",
+      "workers": 16,
+      "repeat": 3,
+      "elapsed_seconds": 3.006083,
+      "attempted": 7515,
+      "successful": 7515,
+      "errors": 0,
+      "error_pct": 0.0,
+      "successful_ops_per_sec": 2499.93,
+      "p50_ms": 5.2008,
+      "p95_ms": 16.6295,
+      "p99_ms": 23.3929,
+      "warmup_errors": 0,
+      "error_codes": {},
+      "warmup_error_codes": {},
+      "per_operation": {
+        "availability": {
+          "attempted": 4450,
+          "successful": 4450,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 1480.33,
+          "p50_ms": 5.1951,
+          "p95_ms": 8.5668,
+          "p99_ms": 10.7648
+        },
+        "order_history": {
+          "attempted": 2329,
+          "successful": 2329,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 774.76,
+          "p50_ms": 4.5222,
+          "p95_ms": 7.9678,
+          "p99_ms": 9.935
+        },
+        "checkout_return": {
+          "attempted": 736,
+          "successful": 736,
+          "errors": 0,
+          "error_pct": 0.0,
+          "successful_ops_per_sec": 244.84,
+          "p50_ms": 16.6393,
+          "p95_ms": 26.1885,
+          "p99_ms": 32.614
+        }
+      }
+    }
+  ]
+}

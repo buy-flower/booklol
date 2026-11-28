@@ -1,0 +1,38 @@
+Table	Op	Msg_type	Msg_text
+booklol_bench_m.works	analyze	status	OK
+booklol_bench_m.editions	analyze	status	OK
+booklol_bench_m.copies	analyze	status	OK
+booklol_bench_m.members	analyze	status	OK
+booklol_bench_m.authors	analyze	status	OK
+booklol_bench_m.work_authors	analyze	status	OK
+booklol_bench_m.categories	analyze	status	OK
+booklol_bench_m.work_categories	analyze	status	OK
+booklol_bench_m.loans	analyze	status	OK
+booklol_bench_m.reservations	analyze	status	OK
+booklol_bench_m.orders	analyze	status	OK
+booklol_bench_m.order_items	analyze	status	OK
+booklol_bench_m.reviews	analyze	status	OK
+mysql_version	experiment_schema	innodb_page_bytes
+8.0.46	booklol_bench_m	16384
+table_name	exact_rows	clustered_bytes	secondary_bytes	total_bytes	total_mib	bytes_per_row	secondary_pct
+loans	125137	7880704	25772032	33652736	32.094	268.93	76.58
+copies	60000	4734976	7913472	12648448	12.063	210.81	62.56
+editions	20000	2637824	2048000	4685824	4.469	234.29	43.71
+members	10000	2637824	1900544	4538368	4.328	453.84	41.88
+work_categories	13333	1589248	507904	2097152	2.000	157.29	24.22
+works	10000	1589248	327680	1916928	1.828	191.69	17.09
+work_authors	12000	1589248	311296	1900544	1.813	158.38	16.38
+order_items	5714	344064	163840	507904	0.484	88.89	32.26
+orders	5000	327680	163840	491520	0.469	98.30	33.33
+reservations	2103	163840	294912	458752	0.438	218.14	64.29
+authors	3334	196608	0	196608	0.188	58.97	0.00
+reviews	270	49152	32768	81920	0.078	303.41	40.00
+categories	40	16384	16384	32768	0.031	819.20	50.00
+ALL_13_BUSINESS_TABLES	266931	23756800	39452672	63209472	60.281	236.80	62.42
+Table	Op	Msg_type	Msg_text
+booklol_bench_m._storage_catalog_works	analyze	status	OK
+booklol_bench_m._storage_catalog_editions	analyze	status	OK
+booklol_bench_m._storage_catalog_copies	analyze	status	OK
+booklol_bench_m._storage_catalog_flat	analyze	status	OK
+covered_works	covered_editions	normalized_copies	flat_copies	mismatched_copy_rows	normalized_bytes	flat_bytes	normalized_mib	flat_mib	normalized_bytes_per_copy	flat_bytes_per_copy	normalization_savings_pct
+10000	20000	60000	60000	0	8962048	15253504	8.547	14.547	149.37	254.23	41.25

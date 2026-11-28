@@ -1,0 +1,13 @@
+.local/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+tmp/
+
+
+# macOS
+.DS_Store
+
+# Report PDF is submitted separately (not tracked)
+output/pdf/

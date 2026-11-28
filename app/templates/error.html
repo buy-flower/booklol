@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} · Booklol{% endblock %}
+{% block content %}
+<section class="page-hero error-page">
+  <div>
+  <h1>{{ heading }}</h1>
+  <p>{{ message }}</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('catalog') }}">返回书目</a>
+</section>
+{% endblock %}

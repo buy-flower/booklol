@@ -1,0 +1,13 @@
+experiment	as_of_date	loans	qualifying_rows
+overdue_population	2026-11-12	125137	2568
+experiment
+indexed_plan
+EXPLAIN
+-> Index range scan on loans using idx_loans_overdue over (return_date = NULL AND due_date < '2026-11-12'), with index condition: ((loans.return_date is null) and (loans.due_date < <cache>((@as_of))))  (cost=1156 rows=2568) (actual time=0.657..4.53 rows=2568 loops=1)
+
+experiment
+plan_without_overdue_index
+EXPLAIN
+-> Filter: ((loans.return_date is null) and (loans.due_date < <cache>((@as_of))))  (cost=11804 rows=4172) (actual time=25.8..27.2 rows=2568 loops=1)
+    -> Table scan on loans  (cost=11804 rows=125181) (actual time=0.476..22.1 rows=125137 loops=1)
+

@@ -1,0 +1,38 @@
+Table	Op	Msg_type	Msg_text
+booklol_bench_s.works	analyze	status	OK
+booklol_bench_s.editions	analyze	status	OK
+booklol_bench_s.copies	analyze	status	OK
+booklol_bench_s.members	analyze	status	OK
+booklol_bench_s.authors	analyze	status	OK
+booklol_bench_s.work_authors	analyze	status	OK
+booklol_bench_s.categories	analyze	status	OK
+booklol_bench_s.work_categories	analyze	status	OK
+booklol_bench_s.loans	analyze	status	OK
+booklol_bench_s.reservations	analyze	status	OK
+booklol_bench_s.orders	analyze	status	OK
+booklol_bench_s.order_items	analyze	status	OK
+booklol_bench_s.reviews	analyze	status	OK
+mysql_version	experiment_schema	innodb_page_bytes
+8.0.46	booklol_bench_s	16384
+table_name	exact_rows	clustered_bytes	secondary_bytes	total_bytes	total_mib	bytes_per_row	secondary_pct
+loans	12515	1589248	3047424	4636672	4.422	370.49	65.72
+copies	6000	491520	425984	917504	0.875	152.92	46.43
+editions	2000	196608	163840	360448	0.344	180.22	45.45
+members	1000	196608	131072	327680	0.313	327.68	40.00
+works	1000	180224	65536	245760	0.234	245.76	26.67
+work_authors	1200	98304	49152	147456	0.141	122.88	33.33
+work_categories	1333	81920	49152	131072	0.125	98.33	37.50
+orders	500	65536	16384	81920	0.078	163.84	20.00
+order_items	572	49152	16384	65536	0.063	114.57	25.00
+reservations	210	16384	49152	65536	0.063	312.08	75.00
+reviews	27	16384	32768	49152	0.047	1820.44	66.67
+categories	40	16384	16384	32768	0.031	819.20	50.00
+authors	334	16384	0	16384	0.016	49.05	0.00
+ALL_13_BUSINESS_TABLES	26731	3014656	4063232	7077888	6.750	264.78	57.41
+Table	Op	Msg_type	Msg_text
+booklol_bench_s._storage_catalog_works	analyze	status	OK
+booklol_bench_s._storage_catalog_editions	analyze	status	OK
+booklol_bench_s._storage_catalog_copies	analyze	status	OK
+booklol_bench_s._storage_catalog_flat	analyze	status	OK
+covered_works	covered_editions	normalized_copies	flat_copies	mismatched_copy_rows	normalized_bytes	flat_bytes	normalized_mib	flat_mib	normalized_bytes_per_copy	flat_bytes_per_copy	normalization_savings_pct
+1000	2000	6000	6000	0	851968	1589248	0.813	1.516	141.99	264.87	46.39

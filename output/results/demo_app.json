@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-11-12T15:24:41.940444+00:00",
+  "database": "booklol",
+  "status": "PASS",
+  "verified": [
+    "catalog_search_and_details",
+    "role_checks_and_csrf",
+    "reader_account_and_clerk_overdue",
+    "renewal_extends_due_date_with_ownership_and_two_renewal_limit",
+    "single_winner_concurrent_borrow",
+    "owner_only_and_stale_return_protection",
+    "reservation_cancellation_checks_owner_and_reopens_eligibility",
+    "reservation_eligibility_and_uniqueness",
+    "return_handoff_to_queue_head",
+    "single_winner_concurrent_checkout",
+    "checkout_price_snapshot_and_order_total",
+    "reader_can_publish_and_edit_a_single_review_per_book",
+    "staff_intake_unique_barcode_and_automatic_queue_handoff",
+    "staff_inventory_edit_preserves_live_loan",
+    "cart_rejects_partial_sale_when_a_copy_is_no_longer_available",
+    "multi_copy_checkout_with_price_snapshots_and_private_order_details",
+    "staff_activity_filters_and_sales_csv",
+    "public_benchmark_dashboard"
+  ],
+  "initial_counts": {
+    "works": 60,
+    "copies": 292,
+    "loans": 213,
+    "non_english": 0
+  },
+  "concurrent_borrow_http_status": {
+    "alice": 303,
+    "bob": 409
+  },
+  "concurrent_checkout_http_status": {
+    "alice": 409,
+    "bob": 303
+  }
+}

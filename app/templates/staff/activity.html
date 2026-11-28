@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}借阅与销售 · Booklol{% endblock %}
+{% block content %}
+<section class="page-hero intro">
+  <div>
+    <h1>借阅与销售</h1>
+    <p>{% if section == 'loans' %}按借出日查询，状态以当前借阅记录为准。{% else %}已支付订单按支付时间查询，其余按下单时间查询。书名、条码和 ISBN 匹配到的订单按整单汇总。{% endif %}</p>
+  </div>
+  <nav class="toolbar" aria-label="业务流水">
+    <a class="button{{ ' secondary' if section != 'loans' else '' }}" href="{{ url_for('staff.activity', section='loans', range=period) }}"{% if section == 'loans' %} aria-current="page"{% endif %}>借阅流水</a>
+    <a class="button{{ ' secondary' if section != 'sales' else '' }}" href="{{ url_for('staff.activity', section='sales', range=period) }}"{% if section == 'sales' %} aria-current="page"{% endif %}>销售流水</a>
+  </nav>
+</section>
+<form class="search toolbar" method="get" action="{{ url_for('staff.activity') }}">
+  <input type="hidden" name="section" value="{{ section }}">
+  <div class="field">
+    <label for="activity-q">读者、书名、条码、ISBN 或记录编号</label>
+    <input id="activity-q" name="q" type="search" value="{{ term }}" placeholder="例如 Alice、CP-0001 或 #1" maxlength="100">
+  </div>
+  <div class="field category-field">
+    <label for="activity-range">日期</label>
+    <select id="activity-range" name="range">
+      {% for value, option in ranges.items() %}<option value="{{ value }}"{% if value == period %} selected{% endif %}>{{ option[1] }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field category-field">
+    <label for="activity-status">状态</label>
+    <select id="activity-status" name="status">
+      <option value="">全部状态</option>
+      {% for value, label in statuses.items() %}<option value="{{ value }}"{% if value == status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <button class="button" type="submit">应用筛选</button>
+  {% if term or status or period != '30' %}<a class="button secondary" href="{{ url_for('staff.activity', section=section) }}">清除</a>{% endif %}
+</form>
+<section class="section" aria-labelledby="activity-summary">
+  <div class="section-heading"><h2 id="activity-summary">筛选结果汇总</h2></div>
+  <div class="metric-grid">
+    {% if section == 'loans' %}
+      {% set metrics = [('借阅记录', summary.total), ('借阅中', summary.active), ('逾期', summary.overdue), ('已归还', summary.returned), ('累计续借次数', summary.renewals)] %}
+    {% else %}
+      {% set metrics = [('订单', summary.total), ('已支付', summary.paid), ('待支付', summary.pending), ('已取消', summary.cancelled), ('已售件数', summary.sold_items), ('演示成交额', '¥' ~ '{:,.2f}'.format(summary.paid_total))] %}
+    {% endif %}
+    {% for label, value in metrics %}<div class="metric"><span class="metric-label">{{ label }}</span><strong class="metric-value">{{ value }}</strong></div>{% endfor %}
+  </div>
+</section>
+<section class="section" aria-labelledby="activity-records">
+  <div class="section-heading">
+    <h2 id="activity-records">{{ '借阅记录' if section == 'loans' else '订单记录' }}</h2>
+    {% if records %}<a class="button secondary" href="{{ url_for('staff.activity', section=section, range=period, status=status, q=term, page=page, export='csv') }}">导出本页 CSV</a>{% endif %}
+  </div>
+  {% if records %}
+  <div class="table-wrap">
+    <table>
+      {% if section == 'loans' %}
+      <thead><tr><th scope="col">借阅号 / 读者</th><th scope="col">作品 / 副本</th><th scope="col">借出日</th><th scope="col">应还日</th><th scope="col">归还日</th><th scope="col">状态</th><th scope="col">续借次数</th></tr></thead>
+      <tbody>
+        {% for item in records %}
+        <tr>
+          <td><strong>#{{ item.loan_id }}</strong> · {{ item.display_name }}<br><span class="muted">{{ item.username }}</span></td>
+          <td><a class="text-link" href="{{ url_for('work', work_id=item.work_id) }}">{{ item.title }}</a><br><span class="muted">{{ item.barcode }}</span></td>
+          <td>{{ item.loan_date }}</td><td>{{ item.due_date }}</td><td>{{ item.return_date or '—' }}</td>
+          <td><span class="badge {{ 'alert' if item.status == 'overdue' else 'good' if item.status == 'active' else '' }}">{{ statuses[item.status] }}</span></td>
+          <td>{{ item.renew_count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      {% else %}
+      <thead><tr><th scope="col">订单号</th><th scope="col">读者</th><th scope="col">记录时间</th><th scope="col">状态</th><th scope="col">件数</th><th scope="col">订单金额</th></tr></thead>
+      <tbody>
+        {% for item in records %}
+        <tr>
+          <td><a class="text-link" href="{{ url_for('staff.order_detail', order_id=item.order_id, range=period, status=status, q=term, page=page) }}">#{{ item.order_id }}</a></td><td>{{ item.display_name }}<br><span class="muted">{{ item.username }}</span></td>
+          <td>{{ item.event_date.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td><span class="badge {{ 'good' if item.status == 'paid' else 'sale' if item.status == 'pending' else '' }}">{{ statuses[item.status] }}</span></td>
+          <td>{{ item.item_count }}</td><td>¥{{ '{:,.2f}'.format(item.total_amount) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      {% endif %}
+    </table>
+  </div>
+  {% else %}<p class="empty">这一页没有符合筛选条件的记录。</p>{% endif %}
+  {% if page > 1 or has_next %}
+  <nav class="pagination" aria-label="页码">
+    {% if page > 1 %}<a class="button secondary" href="{{ url_for('staff.activity', section=section, range=period, status=status, q=term, page=page-1) }}">上一页</a>{% endif %}
+    <span>第 {{ page }} 页</span>
+    {% if has_next %}<a class="button secondary" href="{{ url_for('staff.activity', section=section, range=period, status=status, q=term, page=page+1) }}">下一页</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

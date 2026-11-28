@@ -1,0 +1,33 @@
+检查项	问题行数	结论
+① 同一副本有多条未结借阅	0	PASS
+② 有未结借阅但状态不是 on_loan	0	PASS
+③ 状态是 on_loan 但无未结借阅	0	PASS
+④ 已售出(sold)的副本仍有未结借阅	0	PASS
+⑤ 订单总额 ≠ Σ 明细	0	PASS
+⑥ 已支付订单没有明细	0	PASS
+⑦ 一人对一作品有多条等待预约	0	PASS
+⑧ 一人对一作品有多条评价	0	PASS
+⑨ 订单明细里的副本状态不是 sold	0	PASS
+⑩ 状态是 sold 但找不到订单明细	0	PASS
+⑪ 归还日早于借出日	0	PASS
+⑫ 应还日不晚于借出日	0	PASS
+⑬ 存在负数金额	0	PASS
+⑭ 存在非法副本状态值	0	PASS
+checks	failed	verdict
+14	0	ALL PASS
+项目	取值	数量
+副本状态	available	4622
+副本状态	sold	572
+副本状态	on_loan	515
+副本状态	for_sale	285
+副本状态	lost	6
+订单状态	paid	453
+订单状态	pending	47
+预约状态	waiting	200
+预约状态	converted	10
+借阅	未结	515
+借阅	已还	12000
+逾期	未结且已过期	258
+规模	works	1000
+规模	copies	6000
+规模	members	1000

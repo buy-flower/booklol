@@ -1,0 +1,75 @@
+work_id	title	language	first_publish_year	authors	avg_rating	review_cnt	min_price	cover_url
+1	The Left Hand of Darkness	en	NULL	Ursula K. Le Guin	4.50	2	35.00	https://covers.openlibrary.org/b/isbn/9780143111597-M.jpg?default=false
+work_id	title	min_price	edition_cnt
+43	The Pragmatic Programmer	28.50	1
+48	Domain-Driven Design	30.50	2
+44	Refactoring	35.50	2
+45	Patterns of Enterprise Application Architecture	42.50	1
+46	Code Complete	49.50	1
+47	Working Effectively with Legacy Code	56.50	1
+5	Clean Code	59.00	1
+6	Structure and Interpretation of Computer Programs	79.00	1
+copy_id	barcode	copy_condition	status	isbn	list_price
+2	CP-0002	good	available	9780441478125	35.00
+3	CP-0003	fair	available	9780441478125	35.00
+copy_id	barcode
+2	CP-0002
+3	CP-0003
+4	CP-0004
+title	queue_pos	display_name	reserved_at	waiting_hours
+Oliver Twist	1	Miles	2026-11-10 17:24:44	54
+Oliver Twist	2	Maya	2026-11-11 12:24:44	35
+Refactoring	1	Sam	2026-11-10 16:24:44	55
+Refactoring	2	Leah	2026-11-11 11:24:44	36
+The Hobbit	1	Carol	2026-11-12 13:24:44	10
+The Lathe of Heaven	1	Leah	2026-11-10 14:24:44	57
+The Lathe of Heaven	2	Owen	2026-11-11 09:24:44	38
+The Left Hand of Darkness	1	Dave	2026-11-11 17:24:44	30
+The Left Hand of Darkness	2	Bob	2026-11-12 12:24:44	11
+The Murder of Roger Ackroyd	1	Nora	2026-11-10 13:24:44	58
+The Murder of Roger Ackroyd	2	Isaac	2026-11-11 08:24:44	39
+The Story of My Life	1	Nia	2026-11-10 12:24:44	59
+The Story of My Life	2	Miles	2026-11-11 07:24:44	40
+order_id	status	created_at	total_amount	item_cnt	items_sum	total_check
+1	paid	2026-09-23 23:24:44	118.00	2	118.00	一致
+display_name	email	title	isbn	barcode	loan_date	due_date	overdue_days
+Felix	felix@example.com	The Return of the King	9780547928197	CP-1123	2026-09-25	2026-10-25	18
+Felix	felix@example.com	Great Expectations	DEMO-ISBN-0020-1	CP-2203	2026-09-25	2026-10-25	18
+Miles	miles@example.com	The Waves	DEMO-ISBN-0029-1	CP-2293	2026-09-25	2026-10-25	18
+Felix	felix@example.com	Parable of the Sower	DEMO-ISBN-0038-1	CP-2383	2026-09-25	2026-10-25	18
+Miles	miles@example.com	Working Effectively with Legacy Code	DEMO-ISBN-0047-1	CP-2473	2026-09-25	2026-10-25	18
+Felix	felix@example.com	Walden	DEMO-ISBN-0056-1	CP-2563	2026-09-25	2026-10-25	18
+Felix	felix@example.com	Orlando	DEMO-ISBN-0028-2	CP-3283	2026-09-25	2026-10-25	18
+Sam	sam@example.com	The Lathe of Heaven	DEMO-ISBN-0011-1	CP-2111	2026-09-27	2026-10-27	16
+Isaac	isaac@example.com	The Murder of Roger Ackroyd	DEMO-ISBN-0033-1	CP-2331	2026-10-02	2026-11-01	11
+Alice	alice@example.com	The Left Hand of Darkness	9780441478125	CP-0001	2026-10-03	2026-11-02	10
+Felix	felix@example.com	The Story of My Life	DEMO-ISBN-0055-1	CP-2551	2026-10-07	2026-11-06	6
+Felix	felix@example.com	Pride and Prejudice	DEMO-ISBN-0014-1	CP-2143	2026-10-10	2026-11-09	3
+Miles	miles@example.com	David Copperfield	DEMO-ISBN-0023-1	CP-2233	2026-10-10	2026-11-09	3
+Felix	felix@example.com	Murder on the Orient Express	DEMO-ISBN-0032-1	CP-2323	2026-10-10	2026-11-09	3
+Miles	miles@example.com	Adulthood Rites	DEMO-ISBN-0041-1	CP-2413	2026-10-10	2026-11-09	3
+Felix	felix@example.com	The Selfish Gene	DEMO-ISBN-0050-1	CP-2503	2026-10-10	2026-11-09	3
+Miles	miles@example.com	The Wind in the Willows	DEMO-ISBN-0059-1	CP-2593	2026-10-10	2026-11-09	3
+Felix	felix@example.com	Dawn	DEMO-ISBN-0040-2	CP-3403	2026-10-10	2026-11-09	3
+work_id	title	borrow_cnt
+2	A Wizard of Earthsea	2
+44	Refactoring	2
+16	Emma	1
+26	Mrs Dalloway	1
+22	Oliver Twist	1
+17	Persuasion	1
+53	Silent Spring	1
+3	The Dispossessed	1
+52	The Double Helix	1
+35	The Mysterious Affair at Styles	1
+category	works_with_reviews	review_cnt	avg_rating
+Science Fiction	8	12	4.17
+Computing	8	12	4.08
+Literary Fiction	18	28	4.04
+Fantasy	7	11	4.00
+Science and Nature	7	11	4.00
+Young Readers	6	9	4.00
+Essays	3	5	4.00
+Memoir	3	4	4.00
+Mystery	7	11	3.91
+Historical Fiction	2	2	3.50
